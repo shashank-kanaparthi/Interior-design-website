@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Luxe Interiors</title>
+
+  <!-- Latest Font Awesome CDN -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <style>
+    /* RESET + BASE */
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #fff;
+      color: #333;
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1100;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: saturate(180%) blur(15px);
+      box-shadow: 0 2px 15px rgba(0,0,0,0.07);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    .navbar.scrolled {
+      background: #fff;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.12);
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: #1f2937;
+      cursor: pointer;
+      user-select: none;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-style: italic;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      transition: color 0.3s ease;
+    }
+    .nav-logo .logo-icon {
+      font-size: 2.4rem;
+      color: #d97706;
+      transition: transform 0.35s ease;
+      line-height: 1;
+    }
+    .nav-logo:hover .logo-icon {
+      transform: rotate(15deg);
+      color: #b45309;
+    }
+    .nav-menu {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+      align-items: center;
+      user-select: none;
+    }
+    .nav-link {
+      position: relative;
+      color: #4b5563;
+      font-weight: 600;
+      padding-bottom: 6px;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2.5px;
+      left: 0;
+      bottom: 0;
+      background-color: #d97706;
+      transition: width 0.35s ease;
+      border-radius: 9999px;
+    }
+    .nav-link:hover,
+    .nav-link.active {
+      color: #d97706;
+    }
+    .contact-btn {
+      background-color: #d97706;
+      color: #fff !important;
+      padding: 10px 30px;
+      border-radius: 9999px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.35);
+      transition: all 0.3s ease;
+      border: none;
+      user-select: none;
+    }
+    .contact-btn:hover {
+      background-color: #b45309;
+      box-shadow: 0 12px 28px rgba(180, 83, 9, 0.5);
+      transform: translateY(-3px);
+    }
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      width: 28px;
+      height: 22px;
+      user-select: none;
+      z-index: 1150;
+    }
+    .hamburger div {
+      height: 3px;
+      background: #4b5563;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .hamburger.active div:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 4px);
+    }
+    .hamburger.active div:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active div:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -4px);
+    }
+    @media (max-width: 768px) {
+      .nav-menu {
+        position: fixed;
+        top: 70px;
+        right: -110%;
+        width: 240px;
+        height: calc(100vh - 70px);
+        background: #fff;
+        flex-direction: column;
+        gap: 24px;
+        padding: 40px 24px;
+        box-shadow: -4px 0 20px rgba(0,0,0,0.10);
+        transition: right 0.3s ease;
+      }
+      .nav-menu.open { right: 0; }
+      .nav-link {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #1f2937;
+        padding-bottom: 0;
+      }
+      .contact-btn { width: 100%; text-align: center; }
+      .hamburger { display: flex; }
+    }
+
+    /* ABOUT HERO */
+    .about-hero {
+      height: 85vh;
+      background: url('https://images.pexels.com/photos/161758/governor-s-mansion-montgomery-alabama-grand-staircase-161758.jpeg') center center/cover no-repeat;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 24px;
+      user-select: none;
+      border-radius: 0 0 120px 120px;
+      overflow: hidden;
+      box-shadow: inset 0 0 110px rgb(0 0 0 / 0.3);
+    }
+    .about-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.60);
+      z-index: 1;
+    }
+    .about-hero-content {
+      position: relative;
+      font-weight: 900;
+      font-size: clamp(2.75rem, 7vw, 4.5rem);
+      color: white;
+      line-height: 1.05;
+      max-width: 880px;
+      z-index: 2;
+      text-shadow: 0 4px 16px rgba(0,0,0,0.75);
+      letter-spacing: -0.04em;
+      animation: slideInDown 1.2s ease forwards;
+      user-select: none;
+    }
+    @keyframes slideInDown {
+      0% {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* MISSION SECTION */
+    .about-mission-section {
+      max-width: 780px;
+      margin: 80px auto 60px auto;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .about-mission-section h2 {
+      font-size: clamp(1.9rem, 3vw, 2.8rem);
+      margin-bottom: 20px;
+      font-weight: 900;
+      color: #1f2937;
+      letter-spacing: -0.03em;
+    }
+    .about-mission-section p {
+      font-size: 1.15rem;
+      color: #4b5563;
+      line-height: 1.7;
+      font-weight: 400;
+      user-select: text;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* VISION & VALUES SECTION */
+    .about-vision-values {
+      background: #fff4db;
+      padding: 72px 24px 80px;
+      user-select: none;
+    }
+    .vision-values-container {
+      max-width: 1140px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .vision-value {
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 10px 38px rgb(0 0 0 / 0.06);
+      padding: 36px 28px;
+      max-width: 350px;
+      flex: 1 1 300px;
+      text-align: center;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      cursor: default;
+    }
+    .vision-value:hover,
+    .vision-value:focus-within {
+      transform: translateY(-8px);
+      box-shadow: 0 28px 72px rgb(0 0 0 / 0.15);
+      outline: none;
+    }
+    .vision-value-icon {
+      font-size: 40px;
+      color: #d97706;
+      margin-bottom: 24px;
+      user-select: none;
+    }
+    .vision-value-title {
+      font-weight: 900;
+      font-size: 1.45rem;
+      color: #1f2937;
+      margin-bottom: 18px;
+    }
+    .vision-value-text {
+      font-weight: 400;
+      font-size: 1rem;
+      color: #4b5563;
+      line-height: 1.7;
+      user-select: text;
+    }
+
+    /* TEAM SECTION */
+    .team-section {
+      max-width: 1000px;
+      margin: 80px auto;
+      padding: 0 24px;
+      text-align: center;
+      user-select: none;
+    }
+    .team-section h2 {
+      font-size: 2.5rem;
+      font-weight: 900;
+      margin-bottom: 40px;
+      color: #1f2937;
+    }
+    .team-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: center;
+    }
+    .team-member {
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+      max-width: 240px;
+      padding: 24px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+    .team-member:hover,
+    .team-member:focus-within {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.15);
+      outline: none;
+    }
+    .team-photo {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 18px;
+    }
+    .team-name {
+      font-weight: 900;
+      color: #1f2937;
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+    .team-role {
+      font-weight: 600;
+      color: #6b7280;
+      font-size: 1rem;
+    }
+
+    /* PROCESS SECTION */
+    .about-process-section {
+      background: #f9fafb;
+      padding: 80px 24px 90px;
+      user-select: none;
+    }
+    .process-container {
+      max-width: 1100px;
+      margin: auto;
+      text-align: center;
+    }
+    .process-title {
+      font-size: clamp(2.25rem, 4vw, 3rem);
+      font-weight: 900;
+      margin-bottom: 20px;
+      color: #1f2937;
+      letter-spacing: -0.025em;
+    }
+    .process-subtitle {
+      font-size: 1.125rem;
+      margin-bottom: 60px;
+      color: #6b7280;
+      max-width: 660px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+    .process-steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 32px;
+    }
+    .process-step {
+      background: white;
+      padding: 32px 28px 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgb(0 0 0 / 0.07);
+      width: 250px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+    .process-step:hover,
+    .process-step:focus-within {
+      transform: translateY(-8px);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.15);
+      outline: none;
+    }
+    .process-icon {
+      font-size: 48px;
+      color: #d97706;
+      margin-bottom: 18px;
+      user-select: none;
+    }
+    .process-step-number {
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: #1f2937;
+      margin-bottom: 8px;
+      user-select: none;
+    }
+    .process-step-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #1f2937;
+    }
+    .process-step-desc {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #4b5563;
+      line-height: 1.6;
+      user-select: text;
+    }
+
+    /* AWARDS SECTION */
+    .awards-section {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      padding: 72px 24px;
+      text-align: center;
+      user-select: none;
+      max-width: 900px;
+      margin: 0 auto 80px;
+      border-radius: 18px;
+      box-shadow: 0 12px 40px rgba(217, 119, 6, 0.25);
+      color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      animation: fadeInUp 1s ease forwards;
+    }
+    .awards-section h2 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      margin-bottom: 40px;
+      color: #fff8e1;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.3);
+      user-select: none;
+      letter-spacing: 0.05em;
+    }
+    .award-item {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fffde7;
+      margin-bottom: 22px;
+      user-select: text;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.25);
+      cursor: default;
+      transition: transform 0.3s ease;
+    }
+    .award-item:last-child {
+      margin-bottom: 0;
+    }
+    .award-item i {
+      color: #fff176;
+      font-size: 1.6rem;
+      user-select: none;
+      filter: drop-shadow(0 0 3px #fff176);
+      transition: transform 0.3s ease;
+    }
+    .award-item:hover {
+      transform: scale(1.04);
+    }
+    .award-item:hover i {
+      transform: rotate(15deg);
+      color: #ffeb3b;
+      filter: drop-shadow(0 0 6px #ffeb3b);
+    }
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* SUSTAINABILITY SECTION */
+    .sustainability-section {
+      max-width: 900px;
+      margin: 80px auto 80px;
+      padding: 24px;
+      text-align: center;
+      color: #1f2937;
+      user-select: text;
+      font-size: 1.125rem;
+      line-height: 1.7;
+      border-left: 6px solid #d97706;
+      background: #fffaf0;
+      border-radius: 12px;
+    }
+
+    /* TESTIMONIALS SECTION */
+    /* Base testimonial container already flex with overflow-x auto and scroll-snap */
+
+.testimonials-container {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 32px;
+  padding: 32px 0;
+  border-radius: 20px;
+  background: #f9fafb;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.05);
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db #f3f4f6;
+  scroll-behavior: smooth;
+}
+
+/* Individual cards */
+.testimonial-card {
+  flex: 0 0 340px;
+  scroll-snap-align: start;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  padding: 40px 32px;
+  font-size: 1.1rem;
+  color: #374151;
+  line-height: 1.7;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* Responsive for tablets and smaller screens */
+@media (max-width: 768px) {
+  .testimonials-container {
+    padding: 24px 12px;
+    gap: 24px;
+  }
+  .testimonial-card {
+    flex: 0 0 90%; /* Cards take 90% width on smaller screens */
+    max-width: none;
+  }
+}
+
+/* Responsive for mobile phones */
+@media (max-width: 480px) {
+  .testimonials-container {
+    padding: 16px 8px;
+    gap: 16px;
+  }
+  .testimonial-card {
+    flex: 0 0 100%; /* Full width on very small screens */
+    padding: 30px 20px;
+    font-size: 1rem;
+  }
+}
+
+    /* Testimonials Section */
+   
+.about-testimonials-section {
+  max-width: 1200px;
+  margin: 0 auto 120px;
+  padding: 0 24px;
+  font-family: 'Segoe UI', sans-serif;
+  user-select: none;
+}
+
+.about-testimonials-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.about-testimonials-header h2 {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.about-testimonials-header p {
+  font-size: 1.125rem;
+  color: #6b7280;
+  max-width: 600px;
+  margin: 0 auto;
+  user-select: text;
+}
+
+.testimonials-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.testimonials-container {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 32px;
+  padding: 32px 0;
+  border-radius: 20px;
+  background: #f9fafb;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.05);
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db #f3f4f6;
+  scroll-behavior: smooth;
+}
+
+.testimonials-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.testimonials-container::-webkit-scrollbar-track {
+  background: #f3f4f6;
+  border-radius: 4px;
+}
+
+.testimonials-container::-webkit-scrollbar-thumb {
+  background-color: #9ca3af;
+  border-radius: 4px;
+}
+
+.testimonial-card {
+  flex: 0 0 340px;
+  scroll-snap-align: start;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  padding: 40px 32px;
+  font-size: 1.1rem;
+  color: #374151;
+  line-height: 1.7;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+}
+
+.quote-mark {
+  font-size: 4rem;
+  color: #d1d5db;
+  position: absolute;
+  top: 16px;
+  left: 24px;
+  opacity: 0.2;
+  pointer-events: none;
+  font-family: Georgia, serif;
+}
+
+.testimonial-text {
+  margin-top: 36px;
+  margin-bottom: 56px;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.author-avatar {
+  width: 60px;
+  height: 60px;
+  background: #f3f4f6;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #9a3412;
+  border: 3px solid #fbbf24;
+  box-shadow: 0 2px 8px rgba(251, 191, 36, 0.4);
+}
+
+.author-name {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: #f59e0b;
+  margin-bottom: 4px;
+}
+
+.author-role {
+  font-size: 0.95rem;
+  color: #6b7280;
+}
+
+.scroll-btn {
+  background: #f59e0b;
+  border: none;
+  color: white;
+  font-size: 2rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  transition: background 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.scroll-btn:hover {
+  background: #d97706;
+}
+
+.scroll-btn.left {
+  margin-right: 16px;
+}
+
+.scroll-btn.right {
+  margin-left: 16px;
+}
+
+    /* CALL TO ACTION */
+    .about-cta {
+      max-width: 680px;
+      margin: 0 auto 140px;
+      padding: 48px 24px;
+      background: #d97706;
+      border-radius: 36px;
+      box-shadow: 0 12px 50px rgba(217, 119, 6, 0.4);
+      text-align: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1.55rem;
+      user-select: none;
+      animation: pulseGlow 2.6s ease-in-out infinite;
+      letter-spacing: 0.02em;
+    }
+    .about-cta a {
+      display: inline-block;
+      background: white;
+      color: #d97706;
+      font-weight: 900;
+      font-size: 1.2rem;
+      padding: 14px 44px;
+      border-radius: 50px;
+      margin-left: 24px;
+      box-shadow: 0 6px 20px rgba(217, 119, 6, 0.4);
+      transition: all 0.3s ease;
+    }
+    .about-cta a:hover,
+    .about-cta a:focus {
+      background: #b45309;
+      color: #fff;
+      box-shadow: 0 12px 32px rgba(180, 83, 9, 0.5);
+      outline: none;
+    }
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 12px 50px rgba(217, 119, 6, 0.45);
+      }
+      50% {
+        box-shadow: 0 20px 60px rgba(217, 119, 6, 0.65);
+      }
+    }
+
+    /* FAQ SECTION */
+    .faq-section {
+      max-width: 900px;
+      margin: 80px auto 120px;
+      padding: 0 24px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #4b5563;
+      user-select: none;
+    }
+    .faq-section h2 {
+      text-align: center;
+      font-size: clamp(2.4rem, 4vw, 3rem);
+      font-weight: 900;
+      margin-bottom: 48px;
+      color: #1f2937;
+      user-select: none;
+    }
+    .faq-item {
+      background: #fffaf0;
+      border-left: 5px solid #d97706;
+      border-radius: 12px;
+      padding: 20px 30px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.15);
+      cursor: pointer;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      outline: none;
+    }
+    .faq-item:hover,
+    .faq-item:focus-within {
+      background-color: #fff3db;
+      box-shadow: 0 14px 28px rgba(217, 119, 6, 0.25);
+      border-color: #b45309;
+    }
+    .faq-question {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #d97706;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      user-select: text;
+      outline: none;
+      transition: color 0.3s ease, transform 0.3s ease;
+      position: relative;
+    }
+    .faq-question i {
+      font-size: 1.3rem;
+      color: #d97706;
+      transition: transform 0.3s ease, color 0.3s ease;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .faq-item.active .faq-question i {
+      transform: rotate(45deg);
+      color: #b45309;
+    }
+    .faq-answer {
+      margin-top: 12px;
+      padding-left: 34px;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #4b5563;
+      display: none;
+      user-select: text;
+    }
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+    .faq-question:focus {
+      outline: 2px solid #d97706;
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* FOOTER SECTION */
+    .footer-section {
+      background: #1f2937;
+      color: #fff;
+      padding: 42px 0 22px 0;
+      margin-top: 3.5rem;
+      user-select: none;
+    }
+    .footer-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 0 24px;
+    }
+    .footer-block {
+      flex: 1 1 220px;
+      min-width: 180px;
+      margin-bottom: 12px;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: white;
+      margin-bottom: 16px;
+    }
+    .footer-logo .logo-icon {
+      font-size: 2.4rem;
+      color: #d97706;
+    }
+    .footer-desc {
+      color: #f3f4f6;
+      line-height: 1.7;
+      font-size: 1.03rem;
+      margin-top: 8px;
+    }
+    .footer-title {
+      display: inline-block;
+      border-bottom: 2px solid #d97706;
+      padding-bottom: 4px;
+      margin-bottom: 15px;
+      font-weight: bold;
+      font-size: 1.12rem;
+      letter-spacing: 0.4px;
+    }
+    .footer-links a {
+      display: block;
+      color: #f3f4f6;
+      margin-bottom: 9px;
+      font-size: 1.01rem;
+      transition: color 0.18s;
+    }
+    .footer-links a:hover {
+      color: #d97706;
+    }
+    .footer-contact > div {
+      margin-bottom: 8px;
+      color: #e0eafe;
+      font-size: 1rem;
+    }
+    .footer-contact i {
+      margin-right: 7px;
+      color: #d97706;
+      width: 18px;
+      text-align: center;
+      font-size: 16px;
+      line-height: 1;
+    }
+    .footer-bottom {
+      background: #111b30;
+      text-align: center;
+      padding: 14px 5px 11px 5px;
+      color: #bbc8e4;
+      font-size: 0.94rem;
+      user-select: none;
+    }
+    .footer-bottom a {
+      color: #d97706;
+      text-decoration: none;
+    }
+    .footer-bottom a:hover {
+      text-decoration: underline;
+    }
+
+    /* FLOATING BUTTONS */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 22px;
+      left: 20px;
+      background: #25d366;
+      color: white;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      z-index: 1000;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s ease;
+      border: none;
+    }
+    .whatsapp-float:hover {
+      background: #1ebc5e;
+    }
+    .scroll-top {
+      position: fixed;
+      bottom: 22px;
+      right: 20px;
+      background: #d97706;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+      transition: background 0.2s ease;
+      border: none;
+      user-select: none;
+    }
+    .scroll-top:hover {
+      background: #b45309;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 900px) {
+      .footer-main {
+        flex-direction: column;
+        gap: 1.7rem;
+      }
+      .footer-block {
+        min-width: 0;
+      }
+      .about-cta a {
+        margin-left: 0;
+        margin-top: 20px;
+        display: block;
+      }
+      .testimonials-wrapper {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .scroll-btn {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .process-steps {
+        flex-direction: column;
+        align-items: center;
+      }
+      .process-step {
+        width: 100%;
+        max-width: 400px;
+      }
+      .team-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+      .vision-values-container {
+        flex-direction: column;
+        align-items: center;
+      }
+      .vision-value {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo" tabindex="0" aria-label="Home - Luxe Interiors">
+      <i class="fa-solid fa-house logo-icon" aria-hidden="true"></i>
+      <span class="logo-text">DREAM HOME Interiors</span>
+    </a>
+    <ul class="nav-menu" id="nav-menu" role="menu">
+      <li><a href="index.html" class="nav-link" role="menuitem" tabindex="0">Home</a></li>
+      <li><a href="about.html" class="nav-link active" role="menuitem" tabindex="0">About</a></li>
+      <li><a href="services.html" class="nav-link" role="menuitem" tabindex="0">Services</a></li>
+      <li><a href="gallery.html" class="nav-link" role="menuitem" tabindex="0">Gallery</a></li>
+      <li><a href="contact.html" class="nav-link contact-btn" role="menuitem" tabindex="0">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" role="button" tabindex="0">
+      <div></div><div></div><div></div>
+    </div>
+  </div>
+</nav>
+
+<!-- About Hero -->
+<section class="about-hero" role="img" aria-label="Interior design background image with text overlay">
+  <div class="about-hero-content">
+    Welcome to Luxe Interiors<br />
+    Design that transforms your life
+  </div>
+</section>
+
+<!-- Mission Section -->
+<section class="about-mission-section" aria-labelledby="mission-title">
+  <h2 id="mission-title">Our Mission</h2>
+  <p>
+    We create elegant interiors that reflect your personal style and needs, blending aesthetics and functionality perfectly. 
+    Our passion is transforming spaces into beautiful, livable environments that enhance your daily life and bring joy to every moment spent at home.
+  </p>
+</section>
+
+<!-- Vision & Values -->
+<section class="about-vision-values" aria-label="Vision and Values">
+  <div class="vision-values-container container">
+    <div class="vision-value" tabindex="0" aria-label="Our vision">
+      <i class="fa-solid fa-eye vision-value-icon" aria-hidden="true"></i>
+      <h3 class="vision-value-title">Our Vision</h3>
+      <p class="vision-value-text">
+        To be the most trusted name in interior design, creating timeless, comfortable spaces that elevate your everyday living and inspire lasting memories.
+      </p>
+    </div>
+    <div class="vision-value" tabindex="0" aria-label="Our values - Creativity">
+      <i class="fa-solid fa-paintbrush vision-value-icon" aria-hidden="true"></i>
+      <h3 class="vision-value-title">Creativity</h3>
+      <p class="vision-value-text">
+        We believe in unique, inspired designs that bring personality and life to every space, reflecting your individual style and preferences.
+      </p>
+    </div>
+    <div class="vision-value" tabindex="0" aria-label="Our values - Quality">
+      <i class="fa-solid fa-award vision-value-icon" aria-hidden="true"></i>
+      <h3 class="vision-value-title">Quality</h3>
+      <p class="vision-value-text">
+        Excellence in craftsmanship and materials ensuring your spaces last beautifully for years to come with timeless appeal.
+      </p>
+    </div>
+    <div class="vision-value" tabindex="0" aria-label="Our values - Customer Commitment">
+      <i class="fa-solid fa-handshake vision-value-icon" aria-hidden="true"></i>
+      <h3 class="vision-value-title">Customer Commitment</h3>
+      <p class="vision-value-text">
+        Personalized service and clear communication throughout the design process, ensuring your vision becomes reality.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Team Section -->
+<section class="team-section" aria-labelledby="team-title">
+  <h2 id="team-title">Meet Our Team</h2>
+  <div class="team-grid">
+    <div class="team-member" tabindex="0" aria-label="Sarah Johnson, Lead Designer">
+      <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Sarah Johnson" class="team-photo" />
+      <div class="team-name">Sarah Johnson</div>
+      <div class="team-role">Lead Designer & Founder</div>
+    </div>
+    <div class="team-member" tabindex="0" aria-label="Michael Chen, Project Manager">
+      <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Michael Chen" class="team-photo" />
+      <div class="team-name">Michael Chen</div>
+      <div class="team-role">Project Manager</div>
+    </div>
+    <div class="team-member" tabindex="0" aria-label="Emily Rodriguez, Interior Stylist">
+      <img src="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Emily Rodriguez" class="team-photo" />
+      <div class="team-name">Emily Rodriguez</div>
+      <div class="team-role">Interior Stylist</div>
+    </div>
+  </div>
+</section>
+
+<!-- Process Section -->
+<section class="about-process-section" aria-labelledby="process-title">
+  <div class="process-container container">
+    <h2 id="process-title" class="process-title">Our Process</h2>
+    <p class="process-subtitle">
+      From initial consultation to project completion, we work closely with you to create spaces you'll love for years to come.
+    </p>
+    <div class="process-steps">
+      <div class="process-step" tabindex="0" aria-label="Step 1 - Consultation">
+        <i class="fa-solid fa-comments process-icon" aria-hidden="true"></i>
+        <div class="process-step-number">1</div>
+        <h3 class="process-step-title">Consultation</h3>
+        <p class="process-step-desc">
+          Understand your vision, lifestyle, and dreams for your space during a detailed discussion and site visit.
+        </p>
+      </div>
+      <div class="process-step" tabindex="0" aria-label="Step 2 - Design">
+        <i class="fa-solid fa-drafting-compass process-icon" aria-hidden="true"></i>
+        <div class="process-step-number">2</div>
+        <h3 class="process-step-title">Design</h3>
+        <p class="process-step-desc">
+          Craft tailored concepts, floor plans, and mood boards for your feedback and approval before moving forward.
+        </p>
+      </div>
+      <div class="process-step" tabindex="0" aria-label="Step 3 - Implementation">
+        <i class="fa-solid fa-tools process-icon" aria-hidden="true"></i>
+        <div class="process-step-number">3</div>
+        <h3 class="process-step-title">Implementation</h3>
+        <p class="process-step-desc">
+          Manage all phases of production, sourcing, and installation with committed craftsmanship and attention to detail.
+        </p>
+      </div>
+      <div class="process-step" tabindex="0" aria-label="Step 4 - Final Touches">
+        <i class="fa-solid fa-star process-icon" aria-hidden="true"></i>
+        <div class="process-step-number">4</div>
+        <h3 class="process-step-title">Final Touches</h3>
+        <p class="process-step-desc">
+          Add layers of personality, textiles, and styling before unveiling your newly transformed space.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Awards Section -->
+<section class="awards-section" aria-label="Awards and recognition">
+  <h2>Awards & Recognition</h2>
+  <p class="award-item"><i class="fa-solid fa-trophy"></i> Best Interior Design Firm 2024 - Design Awards</p>
+  <p class="award-item"><i class="fa-solid fa-medal"></i> Top 50 Interior Designers - HomeStyle Magazine</p>
+  <p class="award-item"><i class="fa-solid fa-star"></i> Sustainable Design Excellence Award 2023</p>
+  <p class="award-item"><i class="fa-solid fa-crown"></i> Client Choice Award 2023 - Interior Design Institute</p>
+</section>
+
+<!-- Sustainability Commitment -->
+<section class="sustainability-section" aria-label="Sustainability commitment">
+  <p><strong>Our Commitment to Sustainability:</strong> At Luxe Interiors, we are committed to sustainable design practices that reduce environmental impact while enhancing your living space with eco-friendly materials, energy-efficient solutions, and locally sourced furnishings whenever possible.</p>
+</section>
+
+<!-- Testimonials -->
+<section class="about-testimonials-section" aria-label="Client testimonials">
+  <div class="about-testimonials-header container">
+    <h2>What Our Clients Say</h2>
+    <p>Real stories from people inspired by their Luxe Interiors transformation.</p>
+  </div>
+  <div class="testimonials-wrapper container" tabindex="0" aria-label="Scrollable testimonials">
+    <div class="testimonials-container">
+      <article class="testimonial-card" tabindex="0" aria-label="Testimonial from Michael Chen">
+        <div class="quote-mark" aria-hidden="true">"</div>
+        <p class="testimonial-text">
+          The team created an atmosphere that perfectly reflects our brand. Our customers constantly compliment the beautiful interior design.
+        </p>
+        <footer class="testimonial-author">
+          <div class="author-avatar" aria-hidden="true"><i class="fa-solid fa-user"></i></div>
+          <div>
+            <div class="author-name">Michael Chen</div>
+            <div class="author-role">Restaurant Owner</div>
+          </div>
+        </footer>
+      </article>
+      <article class="testimonial-card" tabindex="0" aria-label="Testimonial from Amanda Williams">
+        <div class="quote-mark" aria-hidden="true">"</div>
+        <p class="testimonial-text">
+          Professional, creative, and incredibly talented. They made the entire process enjoyable and stress-free. Highly recommend!
+        </p>
+        <footer class="testimonial-author">
+          <div class="author-avatar" aria-hidden="true"><i class="fa-solid fa-user"></i></div>
+          <div>
+            <div class="author-name">Amanda Williams</div>
+            <div class="author-role">Homeowner</div>
+          </div>
+        </footer>
+      </article>
+      <article class="testimonial-card" tabindex="0" aria-label="Testimonial from David Park">
+        <div class="quote-mark" aria-hidden="true">"</div>
+        <p class="testimonial-text">
+          From concept to completion, the team was professional and delivered beyond our expectations. Our office space is now inspiring and functional.
+        </p>
+        <footer class="testimonial-author">
+          <div class="author-avatar" aria-hidden="true"><i class="fa-solid fa-user"></i></div>
+          <div>
+            <div class="author-name">David Park</div>
+            <div class="author-role">Business Owner</div>
+          </div>
+        </footer>
+      </article>
+      <article class="testimonial-card" tabindex="0" aria-label="Testimonial from Lisa Thompson">
+        <div class="quote-mark" aria-hidden="true">"</div>
+        <p class="testimonial-text">
+          The attention to detail and quality of work is outstanding. They truly listened to our needs and created our dream home.
+        </p>
+        <footer class="testimonial-author">
+          <div class="author-avatar" aria-hidden="true"><i class="fa-solid fa-user"></i></div>
+          <div>
+            <div class="author-name">Lisa Thompson</div>
+            <div class="author-role">Homeowner</div>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section class="about-cta" role="region" aria-label="Call to action">
+  Ready to elevate your space with Luxe Interiors?
+  <a href="#contact" aria-label="Contact Luxe Interiors for a free consultation">Book a Free Consultation</a>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" aria-labelledby="faq-title">
+  <h2 id="faq-title">Frequently Asked Questions</h2>
+
+  <div class="faq-item" tabindex="0">
+    <div class="faq-question" tabindex="0" role="button" aria-expanded="false" aria-controls="faq1">
+      <i class="fa-solid fa-plus" aria-hidden="true"></i>
+      What is the typical project timeline?
+    </div>
+    <div class="faq-answer" id="faq1">
+      Most residential projects take between 8 to 16 weeks depending on the scope and complexity. Commercial projects may take longer based on size and requirements.
+    </div>
+  </div>
+
+  <div class="faq-item" tabindex="0">
+    <div class="faq-question" tabindex="0" role="button" aria-expanded="false" aria-controls="faq2">
+      <i class="fa-solid fa-plus" aria-hidden="true"></i>
+      Do you manage contractors and suppliers?
+    </div>
+    <div class="faq-answer" id="faq2">
+      Yes, we manage all contractors, suppliers, and coordinate the entire project from start to finish, ensuring quality and timeline adherence.
+    </div>
+  </div>
+
+  <div class="faq-item" tabindex="0">
+    <div class="faq-question" tabindex="0" role="button" aria-expanded="false" aria-controls="faq3">
+      <i class="fa-solid fa-plus" aria-hidden="true"></i>
+      Can I customize the design to my preferences?
+    </div>
+    <div class="faq-answer" id="faq3">
+      Absolutely! Every design is completely tailored to your style, needs, and budget. We work closely with you throughout the process.
+    </div>
+  </div>
+
+  <div class="faq-item" tabindex="0">
+    <div class="faq-question" tabindex="0" role="button" aria-expanded="false" aria-controls="faq4">
+      <i class="fa-solid fa-plus" aria-hidden="true"></i>
+      What is included in the initial consultation?
+    </div>
+    <div class="faq-answer" id="faq4">
+      The free consultation includes a site visit, discussion of your vision and needs, preliminary ideas, and a detailed project proposal with timeline and budget.
+    </div>
+  </div>
+
+  <div class="faq-item" tabindex="0">
+    <div class="faq-question" tabindex="0" role="button" aria-expanded="false" aria-controls="faq5">
+      <i class="fa-solid fa-plus" aria-hidden="true"></i>
+      Do you work with existing furniture and decor?
+    </div>
+    <div class="faq-answer" id="faq5">
+      Yes, we can incorporate your existing pieces that you love and complement them with new elements to create a cohesive, beautiful design.
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<section class="footer-section">
+  <div class="footer-main">
+    <div class="footer-block">
+      <div class="footer-logo">
+        <i class="fa-solid fa-house logo-icon" aria-hidden="true"></i>
+        <span>Luxe Interiors</span>
+      </div>
+      <p class="footer-desc">
+        Creating elegant and inspiring interiors tailored to your unique style and needs.<br />
+        We turn your vision into a beautiful reality with passion and professionalism.
+      </p>
+    </div>
+
+    <div class="footer-block">
+      <div class="footer-title">Services</div>
+      <div class="footer-links">
+        <a href="#services">Residential Design</a>
+        <a href="#services">Color Consultation</a>
+        <a href="#services">Space Planning</a>
+        <a href="#services">Custom Projects</a>
+      </div>
+    </div>
+
+    <div class="footer-block">
+      <div class="footer-title">Quick Links</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="footer-block">
+      <div class="footer-title">Contact Us</div>
+      <div class="footer-contact">
+        <div><i class="fas fa-phone-alt"></i> (555) 123-4567</div>
+        <div><i class="fas fa-location-dot"></i> 123 Design Avenue, New York, NY</div>
+        <div><i class="fas fa-envelope"></i> hello@luxeinteriors.com</div>
+        <div style="margin-top:10px;">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" style="color:#1877f2; margin-right: 12px;"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram" style="color:#e4405f; margin-right: 12px;"></i></a>
+          <a href="#" aria-label="Email"><i class="fas fa-envelope" style="color:#d97706;"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer-bottom">
+  &copy; 2025 Luxe Interiors. All rights reserved.<br />
+  Crafted with <span style="color: #e25555;">❤</span> by <a href="#" style="color:#d97706; text-decoration:none;">Luxe Design Team</a>
+</div>
+
+<!-- Floating WhatsApp + Scroll Top -->
+<a href="https://wa.me/5551234567" class="whatsapp-float" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+<div class="scroll-top" onclick="window.scrollTo({top:0, behavior:'smooth'});" title="Go to top" role="button" tabindex="0" aria-label="Scroll to top">
+  <i class="fas fa-arrow-up"></i>
+</div>
+
+
+
+
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  // ===== Hamburger Menu Toggle =====
+  const hamburger = document.getElementById('hamburger');
+  const navMenu = document.getElementById('nav-menu');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navMenu.classList.toggle('open');
+    const expanded = hamburger.getAttribute('aria-expanded') === 'true';
+    hamburger.setAttribute('aria-expanded', !expanded);
+  });
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (navMenu.classList.contains('open')) {
+        navMenu.classList.remove('open');
+        hamburger.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', false);
+      }
+    });
+  });
+
+  // ===== Navbar Scroll Effect =====
+  window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('navbar');
+    navbar.classList.toggle('scrolled', window.pageYOffset > 50);
+  });
+
+  // ===== FAQ Toggle =====
+  document.querySelectorAll('.faq-question').forEach(question => {
+    question.addEventListener('click', () => {
+      const currentItem = question.parentElement;
+      const isActive = currentItem.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(item => {
+        item.classList.remove('active');
+        item.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+      });
+      if (!isActive) {
+        currentItem.classList.add('active');
+        question.setAttribute('aria-expanded', 'true');
+        question.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+    question.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        question.click();
+      }
+    });
+  });
+
+  // ===== Testimonials Auto Scroll =====
+  const scrollContainer = document.querySelector('.testimonials-container');
+  let scrollSpeed = 0.5; // Adjust for smoothness
+  let animationFrameId;
+
+  function autoScrollTestimonials() {
+    if (!scrollContainer) return;
+    scrollContainer.scrollLeft += scrollSpeed;
+    const maxScrollLeft = scrollContainer.scrollWidth - scrollContainer.clientWidth;
+    if (scrollContainer.scrollLeft >= maxScrollLeft - 1) {
+      scrollContainer.scrollLeft = 0;
+    }
+    animationFrameId = requestAnimationFrame(autoScrollTestimonials);
+  }
+
+  function stopAutoScroll() {
+    cancelAnimationFrame(animationFrameId);
+  }
+
+  if (scrollContainer) {
+    scrollContainer.addEventListener('mouseenter', stopAutoScroll);
+    scrollContainer.addEventListener('mouseleave', autoScrollTestimonials);
+    autoScrollTestimonials(); // Start on load
+  }
+
+  // ===== Smooth Anchor Scrolling =====
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // === Scroll-to-top button keyboard accessibility ===
+  const scrollTopButton = document.querySelector('.scroll-top');
+  if (scrollTopButton) {
+    scrollTopButton.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        window.scrollTo({top: 0, behavior: 'smooth'});
+      }
+    });
+  }
+});
+
+document.querySelector('.scroll-top').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        window.scrollTo({top: 0, behavior: 'smooth'});
+      }
+    });
+</script>
+
+</body>
+</html>

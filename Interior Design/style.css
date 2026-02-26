@@ -1,0 +1,266 @@
+@media (max-width: 768px) {
+  /* Team */
+  .team-grid {
+    gap: 5px;
+  }
+  /* Hero Section */
+  .hero {
+    height: auto;
+    padding: 80px 20px;
+  }
+
+  .hero-title {
+    font-size: 2.3rem !important;
+  }
+
+  .hero-subtitle {
+    font-size: 1.2rem !important;
+  }
+
+  .hero-buttons .btn {
+    padding: 12px 28px;
+    font-size: 1rem;
+  }
+  
+  /* About */
+    .about-v3-content {
+    text-align: center;
+  }
+  .about-v3-values {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+  .about-v3-value {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  .about-v3-image img {
+    width: 260px !important;
+    height: 260px !important;
+  }
+
+
+  /* Services */
+
+      .services h2 {
+        font-size: 1.9rem;
+      }
+
+      .service-title {
+        font-size: 1.3rem;
+      }
+
+      .service-description {
+        font-size: 0.9rem;
+      }
+
+      .service-icon {
+        font-size: 36px;
+      }
+
+      .service-link {
+        font-size: 0.9rem;
+      }
+
+
+ /*portfolio */
+  .portfolio {
+    padding: 60px 16px;
+  }
+
+  .portfolio > h2 {
+    font-size: 2.2rem;
+  }
+
+  .portfolio-item img {
+    height: 240px;
+  }
+
+  .portfolio-title {
+    font-size: 1.25rem;
+  }
+
+  .portfolio-category {
+    font-size: 0.95rem;
+  }
+
+  /* Testimonials Section */
+  .testimonials {
+    padding: 60px 16px;
+  }
+
+  .testimonials > h2 {
+    font-size: 2.2rem;
+  }
+
+  .testimonials .testimonial-v2-card {
+    padding: 24px 20px;
+  }
+
+  .testimonials .testimonial-v2-quote {
+    font-size: 1rem;
+  }
+   .whatsapp-float {
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 18px !important;
+        bottom: 15px !important;
+        left: 15px !important;
+      }
+      .scroll-top {
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 18px !important;
+        bottom: 15px !important;
+        right: 15px !important;
+      }
+      .team-member {
+        max-width: 100%;
+      }
+}
+  
+
+/*-----------------------------------------------------------------480--------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  /* Hero Section */
+  .hero-title {
+    font-size: 1.75rem !important;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem !important;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+  }
+
+  /* About Section */
+  
+.about-v3-text h2 {
+    font-size: 1.9rem !important;
+  }
+  .about-v3-mission {
+    font-size: 1rem;
+  }
+  .about-v3-value {
+  max-width: 100% !important;
+  }
+  .about-v3-badge {
+     width: 100%;
+  }
+
+  /*Services*/
+ .services-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+        padding: 0 16px !important;
+      }
+
+      .service-card {
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        padding: 24px 16px !important;
+      }
+
+      .services h2 {
+        font-size: 2.2rem;
+      }
+
+      .service-title {
+        font-size: 1.4rem;
+      }
+
+      .service-description {
+        font-size: 0.95rem;
+      }
+
+      .service-icon {
+        font-size: 40px;
+      }
+
+      .service-link {
+        font-size: 0.95rem;
+      }
+
+  /* portfolio */
+  .portfolio {
+    padding: 50px 12px;
+  }
+
+  .portfolio > h2 {
+    font-size: 1.8rem;
+  }
+
+  .portfolio-item img {
+    height: 200px;
+    max-width: 100%;
+  }
+
+  .portfolio-title {
+    font-size: 1.1rem;
+  }
+
+  .portfolio-category {
+    font-size: 0.85rem;
+  }
+
+  /* Testimonials Section */
+  .testimonials > h2 {
+    font-size: 1.8rem;
+  }
+
+  .testimonials .testimonial-v2-name {
+    font-size: 1rem;
+  }
+
+  .testimonials .testimonial-v2-role {
+    font-size: 0.9rem;
+  }
+
+  .testimonials .testimonial-v2-stars {
+    font-size: 1rem;
+  }
+
+  .testimonials .testimonial-v2-quote {
+    font-size: 0.95rem;
+  }
+
+  .testimonials-grid-v2 {
+    gap: 20px;
+  }
+
+  .testimonials .testimonial-v2-card {
+    max-width: 100%;
+  }
+   .whatsapp-float {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 14px !important;
+        bottom: 12px !important;
+        left: 12px !important;
+      }
+      .scroll-top {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 14px !important;
+        bottom: 12px !important;
+        right: 12px !important;
+      }
+      .team-member {
+        max-width: 100%;
+      }
+}
+
+ 
+
+
+ 

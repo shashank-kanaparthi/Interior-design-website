@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Contact Us | Luxe Interiors</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <!-- Paste your style here, or use a shared CSS file. -->
+  <style>
+     /* Reset and Base Styles */
+  *, *::before, *::after {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6; color: #333; background: #fff;
+    min-height: 100vh; overflow-x: hidden;
+  }
+  a {
+    text-decoration: none; color: inherit;
+  }
+  img {
+    max-width: 100%; display: block;
+  }
+
+  /* Container */
+  .container {
+    max-width: 1200px; margin: 0 auto; padding: 0 20px;
+  }
+
+  /* Navigation */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1100;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: saturate(180%) blur(15px);
+    box-shadow: 0 2px 15px rgba(0,0,0,0.07);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+  }
+  .navbar.scrolled {
+    background: #fff;
+    box-shadow: 0 4px 25px rgba(0,0,0,0.12);
+  }
+  .nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #1f2937;
+    cursor: pointer;
+  }
+  .nav-logo .logo-icon {
+    font-size: 2rem;
+    color: #d97706;
+    transition: transform 0.3s ease;
+  }
+  .nav-logo:hover .logo-icon {
+    transform: rotate(10deg);
+  }
+  .nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+    align-items: center;
+  }
+  .nav-link {
+    position: relative;
+    color: #4b5563;
+    font-weight: 500;
+    font-size: 1rem;
+    padding-bottom: 4px;
+    cursor: pointer;
+    transition: color 0.25s ease;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    left: 0;
+    bottom: 0;
+    background-color: #d97706;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+  }
+  .nav-link:hover,
+  .nav-link.active {
+    color: #d97706;
+  }
+  
+  .contact-btn {
+    background: #d97706;
+    color: white !important;
+    padding: 12px 28px;
+    border-radius: 25px;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(217, 119, 6, 0.25);
+    transition: all 0.3s ease;
+    border: none;
+  }
+  .contact-btn:hover {
+    background: #b45309;
+    box-shadow: 0 8px 25px rgba(180, 83, 9, 0.4);
+    transform: translateY(-3px);
+  }
+
+  /* Hamburger Menu */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    width: 28px;
+    height: 22px;
+    z-index: 1200;
+  }
+  .hamburger div {
+    width: 100%;
+    height: 3px;
+    background-color: #4b5563;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+  .hamburger.active div:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  .hamburger.active div:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger.active div:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  /* Mobile menu styles */
+  @media (max-width: 768px) {
+    .nav-menu {
+      position: fixed;
+      top: 70px;
+      right: -100%;
+      width: 240px;
+      height: calc(100vh - 70px);
+      background: #fff;
+      flex-direction: column;
+      gap: 20px;
+      padding: 40px 20px;
+      box-shadow: -3px 0 20px rgba(0,0,0,0.08);
+      transition: right 0.3s ease;
+    }
+    .nav-menu.open {
+      right: 0;
+    }
+    .nav-link {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #1f2937;
+      padding-bottom: 0;
+    }
+    .contact-btn {
+      width: 100%;
+      text-align: center;
+    }
+    .hamburger {
+      display: flex;
+    }
+  }
+
+  /* Hero Section */
+  .hero {
+    height: 100vh;
+    background:url('https://images.pexels.com/photos/4491459/pexels-photo-4491459.jpeg') no-repeat center center fixed;
+    background-size: cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    mix-blend-mode: multiply;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    color: white;
+    animation: fadeInUp 1s ease forwards;
+  }
+  .hero-title {
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 900;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    text-shadow: 0 3px 8px rgba(0,0,0,0.45);
+  }
+  .highlight {
+    color: #fbbf24;
+    text-shadow: 0 3px 6px rgba(0,0,0,0.6);
+  }
+  .hero-subtitle {
+    font-size: clamp(1.2rem, 2vw, 1.75rem);
+    margin-bottom: 3rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 400;
+    line-height: 1.6;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+  .hero-buttons {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    padding: 18px 38px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.125rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    user-select: none;
+  }
+  .btn-primary {
+    background: #d97706;
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(217, 119, 6, 0.4);
+  }
+  .btn-primary:hover,
+  .btn-primary:focus {
+    background: #b45309;
+    box-shadow: 0 10px 28px rgba(180, 83, 9, 0.5);
+    transform: translateY(-3px);
+    outline: none;
+  }
+  .btn-secondary {
+    background: transparent;
+    color: white;
+    border: 3px solid white;
+    font-weight: 600;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+  .btn-secondary:hover,
+  .btn-secondary:focus {
+    background-color: white;
+    color: #1f2937;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    outline: none;
+  }
+  .btn-full {
+    width: 100%;
+  }
+
+  /* Section */
+  section {
+    padding: 100px 0;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    color: #1f2937;
+    margin-bottom: 0.8rem;
+    letter-spacing: -0.03em;
+  }
+  .section-subtitle {
+    font-size: 1.125rem;
+    color: #6b7280;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* Services Section */
+  .services {
+    background: #f9fafb;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 48px;
+  }
+  .service-card {
+    background: white;
+    padding: 48px 36px;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.07);
+    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.35s ease;
+    text-align: center;
+  }
+  .service-card:hover,
+  .service-card:focus-within {
+    transform: translateY(-12px);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.12);
+  }
+  .service-icon {
+    font-size: 56px;
+    margin-bottom: 20px;
+    color: #d97706;
+    user-select: none;
+  }
+  .service-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 20px;
+  }
+  .service-description {
+    color: #6b7280;
+    margin-bottom: 28px;
+    line-height: 1.7;
+    font-size: 1rem;
+  }
+  .service-link {
+    color: #d97706;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    position: relative;
+    padding-right: 14px;
+    transition: color 0.3s ease;
+    user-select: none;
+  }
+  .service-link::after {
+    content: "→";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: 700;
+    font-size: 1.4rem;
+    transition: transform 0.3s ease;
+  }
+  .service-link:hover,
+  .service-link:focus {
+    color: #b45309;
+    outline: none;
+  }
+  .service-link:hover::after,
+  .service-link:focus::after {
+    transform: translate(4px, -50%);
+  }
+
+  /* Portfolio Section */
+  .portfolio {
+    background: white;
+  }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 32px;
+  }
+  .portfolio-item {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.07);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .portfolio-item:hover,
+  .portfolio-item:focus-within {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+  }
+  .portfolio-item img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 24px;
+    transition: transform 0.35s ease;
+  }
+  .portfolio-item:hover img,
+  .portfolio-item:focus-within img {
+    transform: scale(1.12);
+  }
+  .portfolio-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    padding: 28px 28px 36px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 60%);
+    color: white;
+    border-radius: 0 0 24px 24px;
+    transform: translateY(100%);
+    transition: transform 0.35s ease;
+    pointer-events: none;
+  }
+  .portfolio-item:hover .portfolio-overlay,
+  .portfolio-item:focus-within .portfolio-overlay {
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .portfolio-category {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fbbf24;
+    user-select: none;
+  }
+  .portfolio-title {
+    font-size: 24px;
+    font-weight: 900;
+    margin-top: 6px;
+  }
+
+  /* About Section */
+  .about {
+    background: #f9fafb;
+  }
+  .about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  @media (max-width: 768px) {
+    .about-content {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+  }
+  .about-description {
+    font-size: 1.125rem;
+    color: #4b5563;
+    margin-bottom: 24px;
+    line-height: 1.75;
+    font-weight: 400;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin: 50px 0;
+  }
+  @media (max-width: 768px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .stat-item {
+    text-align: center;
+  }
+  .stat-number {
+    font-size: 42px;
+    font-weight: 900;
+    color: #d97706;
+    margin-bottom: 8px;
+    user-select: none;
+  }
+  .stat-label {
+    color: #6b7280;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .designer-info {
+    margin-top: 48px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .designer-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #fef3c7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    user-select: none;
+    color: #d97706;
+  }
+  .designer-name {
+    font-weight: 900;
+    font-size: 1.25rem;
+    color: #1f2937;
+    line-height: 1.1;
+    user-select: none;
+  }
+  .designer-title {
+    font-size: 1rem;
+    color: #6b7280;
+  }
+  .about-image {
+    position: relative;
+    border-radius: 24px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+  }
+  .about-image img {
+    border-radius: 24px;
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+  .consultation-badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: #d97706;
+    color: white;
+    padding: 22px 28px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(217, 119, 6, 0.35);
+    user-select: none;
+    font-weight: 900;
+  }
+  .badge-text {
+    font-size: 28px;
+    line-height: 1;
+  }
+  .badge-subtext {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  @media (max-width: 480px) {
+    .consultation-badge {
+      position: static;
+      margin-top: 24px;
+      box-shadow: none;
+      border-radius: 20px;
+    }
+  }
+
+  /* Testimonials Section */
+  .testimonials {
+    background: white;
+  }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 48px;
+  }
+  .testimonial-card {
+    background: #f9fafb;
+    padding: 42px 36px;
+    border-radius: 24px;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    font-style: italic;
+    color: #52575a;
+  }
+  .testimonial-card:hover,
+  .testimonial-card:focus-within {
+    transform: translateY(-8px);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.12);
+    outline: none;
+  }
+  .stars i {
+    color: #fbbf24;
+    margin-right: 4px;
+    font-size: 22px;
+  }
+  .testimonial-text {
+    margin-bottom: 32px;
+    font-style: italic;
+    line-height: 1.7;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .author-avatar {
+    width: 54px;
+    height: 54px;
+    background: #fef3c7;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #814b0e;
+    user-select: none;
+  }
+  .author-name {
+    font-weight: 900;
+    color: #2d3748;
+    font-size: 1.1rem;
+  }
+  .author-role {
+    color: #6b7280;
+    font-size: 0.9rem;
+  }
+
+  /* Contact Section */
+  .contact {
+    background: #f9fafb;
+  }
+  .contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+  @media (max-width: 768px) {
+    .contact-content {
+      grid-template-columns: 1fr;
+    }
+  }
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .contact-icon {
+    font-size: 28px;
+    color: #d97706;
+    margin-top: 2px;
+    user-select: none;
+  }
+  .contact-title {
+    font-weight: 900;
+    color: #1f2937;
+    margin-bottom: 5px;
+    font-size: 1.125rem;
+  }
+  .contact-text {
+    color: #4b5563;
+    font-size: 1rem;
+    line-height: 1.5;
+    white-space: pre-line;
+  }
+  .expectations-box {
+    background: #fef3c7;
+    border-radius: 24px;
+    padding: 32px 36px;
+    box-shadow: 0 8px 28px rgba(217, 119, 6, 0.22);
+    user-select: none;
+  }
+  .expectations-title {
+    font-weight: 900;
+    color: #1f2937;
+    font-size: 1.25rem;
+    margin-bottom: 18px;
+    letter-spacing: 0.03em;
+  }
+  .expectations-list {
+    list-style: none;
+    color: #6b7280;
+    font-size: 1.05rem;
+  }
+  .expectations-list li {
+    margin-bottom: 11px;
+    position: relative;
+    padding-left: 30px;
+  }
+  .expectations-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 700;
+    color: #d97706;
+    font-size: 1.3rem;
+    line-height: 1;
+    user-select: none;
+  }
+
+  /* Contact Form */
+  .contact-form {
+    background: white;
+    padding: 48px 42px;
+    border-radius: 24px;
+    box-shadow: 0 12px 38px rgba(0, 0, 0, 0.1);
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 480px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+  .form-input,
+  .form-textarea,
+  select {
+    width: 100%;
+    padding: 18px 22px;
+    border: 2px solid #e5e7eb;
+    border-radius: 14px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    font-family: inherit;
+    font-weight: 500;
+    color: #374151;
+    user-select: text;
+  }
+  .form-input:focus,
+  .form-textarea:focus,
+  select:focus {
+    border-color: #d97706;
+    outline: none;
+    box-shadow: 0 2px 10px rgba(217, 119, 6, 0.3);
+  }
+  .form-textarea {
+    resize: vertical;
+    min-height: 140px;
+  }
+  button[type="submit"] {
+    margin-top: 12px;
+    font-weight: 900;
+    font-size: 1.125rem;
+  }
+
+  .footer-section {
+      background: #1f2937;
+      color: #fff;
+      padding: 42px 0 22px 0;
+      margin-top: 3.5rem;
+      user-select: none;
+    }
+    .footer-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 0 24px;
+    }
+    .footer-block {
+      flex: 1 1 220px;
+      min-width: 180px;
+      margin-bottom: 12px;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: white;
+      margin-bottom: 16px;
+    }
+    .footer-logo .logo-icon {
+      font-size: 2.4rem;
+      color: #d97706;
+    }
+    .footer-desc {
+      color: #f3f4f6;
+      line-height: 1.7;
+      font-size: 1.03rem;
+      margin-top: 8px;
+    }
+    .footer-title {
+      display: inline-block;
+      border-bottom: 2px solid #d97706;
+      padding-bottom: 4px;
+      margin-bottom: 15px;
+      font-weight: bold;
+      font-size: 1.12rem;
+      letter-spacing: 0.4px;
+    }
+    .footer-links a {
+      display: block;
+      color: #f3f4f6;
+      margin-bottom: 9px;
+      font-size: 1.01rem;
+      transition: color 0.18s;
+    }
+    .footer-links a:hover {
+      color: #d97706;
+    }
+    .footer-contact > div {
+      margin-bottom: 8px;
+      color: #e0eafe;
+      font-size: 1rem;
+    }
+    .footer-contact i {
+      margin-right: 7px;
+      color: #d97706;
+      width: 18px;
+      text-align: center;
+      font-size: 16px;
+      line-height: 1;
+    }
+    .footer-bottom {
+      background: #111b30;
+      text-align: center;
+      padding: 14px 5px 11px 5px;
+      color: #bbc8e4;
+      font-size: 0.94rem;
+      user-select: none;
+    }
+    .footer-bottom a {
+      color: #d97706;
+      text-decoration: none;
+    }
+    .footer-bottom a:hover {
+      text-decoration: underline;
+    }
+
+    /* FLOATING BUTTONS */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 22px;
+      left: 20px;
+      background: #25d366;
+      color: white;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      z-index: 1000;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s ease;
+      border: none;
+    }
+    .whatsapp-float:hover {
+      background: #1ebc5e;
+    }
+    .scroll-top {
+      position: fixed;
+      bottom: 22px;
+      right: 20px;
+      background: #d97706;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+      transition: background 0.2s ease;
+      border: none;
+      user-select: none;
+    }
+    .scroll-top:hover {
+      background: #b45309;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 900px) {
+      .footer-main {
+        flex-direction: column;
+        gap: 1.7rem;
+      }
+      .footer-block {
+        min-width: 0;
+      }
+      .about-cta a {
+        margin-left: 0;
+        margin-top: 20px;
+        display: block;
+      }
+      .testimonials-wrapper {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .scroll-btn {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .process-steps {
+        flex-direction: column;
+        align-items: center;
+      }
+      .process-step {
+        width: 100%;
+        max-width: 400px;
+      }
+      .team-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+      .vision-values-container {
+        flex-direction: column;
+        align-items: center;
+      }
+      .vision-value {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation (unchanged, paste from your existing code) -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <div class="nav-logo" tabindex="0" aria-label="Luxe Interiors Homepage">
+      <i class="fa-solid fa-house logo-icon" aria-hidden="true"></i>
+      <span class="logo-text">DREAM HOME Interiors</span>
+    </div>
+
+    <ul class="nav-menu" id="nav-menu" role="menu">
+      <li><a href="index.html" class="nav-link" role="menuitem" tabindex="0">Home</a></li>
+      <li><a href="about.html" class="nav-link" role="menuitem" tabindex="0">About</a></li>
+      <li><a href="services.html" class="nav-link" role="menuitem" tabindex="0">Services</a></li>
+      <li><a href="gallery.html" class="nav-link" role="menuitem" tabindex="0">Gallery</a></li>
+      <li><a href="contact.html" class="nav-link contact-btn" role="menuitem" tabindex="0">Contact</a></li>
+    </ul>
+
+    <div class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" role="button" tabindex="0">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" style="background: linear-gradient(135deg, #e0e7ff 0%, #d1fae5 100%); min-height: 70vh; background-image: url('https://images.pexels.com/photos/4491459/pexels-photo-4491459.jpeg'); background-blend-mode: multiply; background-size: cover;">
+  <div class="hero-overlay" style="background: rgba(31,41,55,0.55);"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">
+      <span class="highlight">Contact</span> Luxe Interiors
+    </h1>
+    <p class="hero-subtitle">
+      Start your design journey. Our team is ready to help you achieve your dream space!
+    </p>
+  </div>
+</section>
+
+<!-- Location / Studio Map and Address -->
+<section class="contact" aria-label="Studio Location">
+  <div class="container">
+    <div class="about-content" style="gap: 40px; margin-bottom: 40px;">
+      <div>
+        <h2 class="section-title">Visit Our Studio</h2>
+        <p class="about-description">
+          Our doors are always open for inspirations and ideas.<br>
+          <strong>Address:</strong><br>
+          123 Design Avenue<br>
+          New York, NY 10001
+        </p>
+        <div class="contact-item">
+          <i class="fa-solid fa-phone contact-icon"></i>
+          <div>
+            <div class="contact-title">Phone</div>
+            <div class="contact-text">(555) 123-4567</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-solid fa-envelope contact-icon"></i>
+          <div>
+            <div class="contact-title">Email</div>
+            <div class="contact-text">hello@luxeinteriors.com</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <!-- Replace with an embedded Google Maps iframe -->
+        <iframe src="https://maps.google.com/maps?q=New%20York,NY,10001&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="260" frameborder="0" style="border:0; border-radius:18px; box-shadow:0 8px 24px rgba(0,0,0,0.09);" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Opening Hours Section -->
+<section class="services" style="background: #fff;">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Opening Hours</h2>
+      <p class="section-subtitle">
+        Our team is available for meetings, design discussions, and in-person consultations.
+      </p>
+    </div>
+    <div class="services-grid" style="gap:40px;">
+      <article class="service-card">
+        <h3 class="service-title"><i class="fa-solid fa-clock service-icon" style="font-size:2rem;"></i> Working Hours</h3>
+        <p class="service-description">
+          <strong>Monday - Friday:</strong> 9:00 am - 7:00 pm<br>
+          <strong>Saturday:</strong> 10:00 am - 4:00 pm<br>
+          <strong>Sunday & Public Holidays:</strong> Closed
+        </p>
+      </article>
+      <article class="service-card">
+        <h3 class="service-title"><i class="fa-solid fa-calendar-day service-icon" style="font-size:2rem;"></i> Book a Visit</h3>
+        <p class="service-description">
+          Schedule an appointment to discuss your project in detail with our designers.<br>
+          <a href="#contact-form" class="service-link">Book Now</a>
+        </p>
+      </article>
+      <article class="service-card">
+        <h3 class="service-title"><i class="fa-solid fa-comments service-icon" style="font-size:2rem;"></i> Virtual Consultations</h3>
+        <p class="service-description">
+          Not in NYC? Enjoy remote design services via secure video meetings.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us Section -->
+<section class="about" style="background: #f9fafb;">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Why Reach Out to Luxe Interiors?</h2>
+      <p class="section-subtitle">
+        Experience award-winning design, open communication, and a team that cares about your vision.
+      </p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number"><i class="fa-solid fa-award"></i> 15+</div>
+        <div class="stat-label">Years Design Expertise</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number"><i class="fa-solid fa-handshake"></i> 98%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number"><i class="fa-solid fa-users"></i> 500+</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number"><i class="fa-solid fa-star"></i> 25+</div>
+        <div class="stat-label">Industry Awards</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Expectations (Reused) & Social Section -->
+<section class="contact" aria-label="Contact Expectations and Social">
+  <div class="container">
+    <div class="contact-content">
+      <div class="contact-info">
+        <div class="expectations-box">
+          <h3 class="expectations-title">🌟 What to Expect</h3>
+          <ul class="expectations-list">
+            <li>Free initial consultation</li>
+            <li>Personalized project proposal</li>
+            <li>3D renderings & mood boards</li>
+            <li>Transparent pricing & timeline</li>
+            <li>End-to-end project management</li>
+          </ul>
+        </div>
+        <div style="margin-top: 24px;">
+          <h3 class="expectations-title" style="margin-bottom: 14px;">Connect With Us</h3>
+          <div class="footer-social" role="list" aria-label="Social media">
+            <a href="#" aria-label="Facebook" role="listitem"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram" role="listitem"><i class="fab fa-instagram"></i></a>
+            <a href="mailto:hello@luxeinteriors.com" aria-label="Email" role="listitem"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+      <!-- Contact Form Anchor for Book a Visit, etc. -->
+      <div class="contact-form" aria-label="Contact Form" id="contact-form">
+        <form>
+          <div class="form-row">
+            <input type="text" placeholder="First Name" class="form-input" required/>
+            <input type="text" placeholder="Last Name" class="form-input" required/>
+          </div>
+          <input type="email" placeholder="Email Address" class="form-input" required/>
+          <input type="tel" placeholder="Phone Number" class="form-input"/>
+          <select class="form-input" required>
+            <option value="" disabled selected>Interested In</option>
+            <option value="consultation">Free Consultation</option>
+            <option value="studio-visit">Studio Visit</option>
+            <option value="virtual">Virtual Consultation</option>
+            <option value="project-quote">Project Quote</option>
+            <option value="other">Other</option>
+          </select>
+          <textarea placeholder="Let us know how we can help..." class="form-textarea" rows="4" required></textarea>
+          <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section (Encourage contacting via client quotes) -->
+<section class="testimonials" style="background:#fff;">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Our Clients Speak</h2>
+      <p class="section-subtitle">See why homeowners and businesses trust Luxe Interiors.</p>
+    </div>
+    <div class="testimonials-grid">
+      <blockquote class="testimonial-card">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="testimonial-text">
+          "The initial consultation set the tone. The Luxe team listened to my vision and delivered beyond expectations."
+        </p>
+        <footer class="testimonial-author">
+          <div class="author-avatar"><i class="fa-solid fa-user"></i></div>
+          <div>
+            <div class="author-name">Jessica T.</div>
+            <div class="author-role">Brooklyn, NY</div>
+          </div>
+        </footer>
+      </blockquote>
+      <blockquote class="testimonial-card">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="testimonial-text">
+          "Such a talented, responsive team. Highly recommended for anyone looking to elevate their space!"
+        </p>
+        <footer class="testimonial-author">
+          <div class="author-avatar"><i class="fa-solid fa-user"></i></div>
+          <div>
+            <div class="author-name">Mark R.</div>
+            <div class="author-role">Manhattan, NY</div>
+          </div>
+        </footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+
+<!-- Footer -->
+<section class="footer-section">
+  <div class="footer-main">
+    <div class="footer-block">
+      <div class="footer-logo">
+        <i class="fa-solid fa-house logo-icon" aria-hidden="true"></i>
+        <span>Luxe Interiors</span>
+      </div>
+      <p class="footer-desc">
+        Creating elegant and inspiring interiors tailored to your unique style and needs.<br />
+        We turn your vision into a beautiful reality with passion and professionalism.
+      </p>
+    </div>
+
+    <div class="footer-block">
+      <div class="footer-title">Services</div>
+      <div class="footer-links">
+        <a href="#services">Residential Design</a>
+        <a href="#services">Color Consultation</a>
+        <a href="#services">Space Planning</a>
+        <a href="#services">Custom Projects</a>
+      </div>
+    </div>
+
+    <div class="footer-block">
+      <div class="footer-title">Quick Links</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="footer-block">
+      <div class="footer-title">Contact Us</div>
+      <div class="footer-contact">
+        <div><i class="fas fa-phone-alt"></i> (555) 123-4567</div>
+        <div><i class="fas fa-location-dot"></i> 123 Design Avenue, New York, NY</div>
+        <div><i class="fas fa-envelope"></i> hello@luxeinteriors.com</div>
+        <div style="margin-top:10px;">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" style="color:#1877f2; margin-right: 12px;"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram" style="color:#e4405f; margin-right: 12px;"></i></a>
+          <a href="#" aria-label="Email"><i class="fas fa-envelope" style="color:#d97706;"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer-bottom">
+  &copy; 2025 Luxe Interiors. All rights reserved.<br />
+  Crafted with <span style="color: #e25555;">❤</span> by <a href="#" style="color:#d97706; text-decoration:none;">Luxe Design Team</a>
+</div>
+
+<!-- Floating WhatsApp + Scroll Top -->
+<a href="https://wa.me/5551234567" class="whatsapp-float" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+<div class="scroll-top" onclick="window.scrollTo({top:0, behavior:'smooth'});" title="Go to top" role="button" tabindex="0" aria-label="Scroll to top">
+  <i class="fas fa-arrow-up"></i>
+</div>
+
+
+
+
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  // ===== Hamburger Menu Toggle =====
+  const hamburger = document.getElementById('hamburger');
+  const navMenu = document.getElementById('nav-menu');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navMenu.classList.toggle('open');
+    const expanded = hamburger.getAttribute('aria-expanded') === 'true';
+    hamburger.setAttribute('aria-expanded', !expanded);
+  });
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (navMenu.classList.contains('open')) {
+        navMenu.classList.remove('open');
+        hamburger.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', false);
+      }
+    });
+  });
+
+  // ===== Navbar Scroll Effect =====
+  window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('navbar');
+    navbar.classList.toggle('scrolled', window.pageYOffset > 50);
+  });
+
+  // ===== FAQ Toggle =====
+  document.querySelectorAll('.faq-question').forEach(question => {
+    question.addEventListener('click', () => {
+      const currentItem = question.parentElement;
+      const isActive = currentItem.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(item => {
+        item.classList.remove('active');
+        item.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+      });
+      if (!isActive) {
+        currentItem.classList.add('active');
+        question.setAttribute('aria-expanded', 'true');
+        question.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+    question.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        question.click();
+      }
+    });
+  });
+
+  // ===== Testimonials Auto Scroll =====
+  const scrollContainer = document.querySelector('.testimonials-container');
+  let scrollSpeed = 0.5; // Adjust for smoothness
+  let animationFrameId;
+
+  function autoScrollTestimonials() {
+    if (!scrollContainer) return;
+    scrollContainer.scrollLeft += scrollSpeed;
+    const maxScrollLeft = scrollContainer.scrollWidth - scrollContainer.clientWidth;
+    if (scrollContainer.scrollLeft >= maxScrollLeft - 1) {
+      scrollContainer.scrollLeft = 0;
+    }
+    animationFrameId = requestAnimationFrame(autoScrollTestimonials);
+  }
+
+  function stopAutoScroll() {
+    cancelAnimationFrame(animationFrameId);
+  }
+
+  if (scrollContainer) {
+    scrollContainer.addEventListener('mouseenter', stopAutoScroll);
+    scrollContainer.addEventListener('mouseleave', autoScrollTestimonials);
+    autoScrollTestimonials(); // Start on load
+  }
+
+  // ===== Smooth Anchor Scrolling =====
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // === Scroll-to-top button keyboard accessibility ===
+  const scrollTopButton = document.querySelector('.scroll-top');
+  if (scrollTopButton) {
+    scrollTopButton.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        window.scrollTo({top: 0, behavior: 'smooth'});
+      }
+    });
+  }
+});
+
+document.querySelector('.scroll-top').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        window.scrollTo({top: 0, behavior: 'smooth'});
+      }
+    });
+</script>
+
+</body>
+</html>
